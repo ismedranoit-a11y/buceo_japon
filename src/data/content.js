@@ -404,7 +404,7 @@ export const rates = [
     nameJp: '大瀬崎',
     type: 'Playa',
     meetingPoint: 'Estación de Numazu',
-    gear: '¥8.000',
+    gear: '¥5.000',
     rows: [{ label: '2 inmersiones desde playa', short: '2 desde playa', price: '¥18.000' }],
     from: '¥18.000',
     fromLabel: '2 inmersiones',

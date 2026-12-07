@@ -5,8 +5,6 @@ import Logo from '../ui/Logo.astro';
 import Hanko from './Hanko.astro';
 import JapaneseButton from './JapaneseButton.astro';
 
-const photo = url('images/puntos-buceo/atami.webp');
-const waves = url('images/fondo.jpg');
 ---
 <section class="relative overflow-hidden">
   <div class="wrap relative flex flex-wrap items-center gap-x-8 gap-y-6 pt-12 pb-16 lg:grid lg:min-h-[860px] lg:grid-cols-[auto_minmax(0,1fr)_38%] lg:gap-10 lg:py-0 xl:gap-14 min-[1440px]:grid-cols-[auto_minmax(0,1fr)_44%]">
@@ -23,18 +21,15 @@ const waves = url('images/fondo.jpg');
         <JapaneseButton href={url('puntos-buceo/')} variant="line" class="max-sm:flex-1 max-sm:basis-full">Puntos de buceo</JapaneseButton>
       </div>
     </div>
-    <!-- Underwater photo. Mobile: a box next to the vertical kanji. Desktop: the right column, bleeding to the
-         viewport edge, so it never slides under the text. The octopus sits on it as a round seal. -->
     <div
-      class="relative order-2 min-h-[210px] min-w-[180px] flex-1 self-stretch bg-navy bg-cover bg-center md:min-h-[340px] lg:order-none lg:-mr-[calc((100vw-min(100vw,1440px))/2+clamp(16px,6.6vw,96px))]"
-      style={`background-image: url('${photo}')`}
+      class="order-2 flex h-[260px] min-w-[220px] flex-1 items-center justify-center md:h-[340px] lg:order-none lg:h-[620px] min-[1440px]:min-w-0"
     >
-      <span
-        class="absolute -bottom-5 -left-3 flex size-[96px] items-center justify-center overflow-hidden rounded-full border-[5px] border-washi bg-navy bg-cover bg-center md:size-[160px] lg:bottom-12 lg:-left-6 lg:size-auto lg:aspect-square lg:w-[min(240px,70%)] lg:border-8"
-        style={`background-image: url('${waves}')`}
-      >
-        <Logo width={240} alt="Pulpo de Buceo Japón" eager class="h-auto w-[96%] object-contain" />
-      </span>
+      <Logo
+        width={560}
+        alt="Pulpo de Buceo Japón"
+        eager
+        class="relative h-auto max-h-full w-full max-w-[560px] object-contain min-[1440px]:w-[560px] min-[1440px]:max-w-none min-[1440px]:shrink-0"
+      />
     </div>
   </div>
 </section>
