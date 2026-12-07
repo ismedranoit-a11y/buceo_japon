@@ -68,7 +68,7 @@ export const footerColumns = [
 ];
 
 export const stats = [
-  { value: 'SSI', label: 'instructor oficial freelance', jpValue: 'SSI', jpLabel: 'Instructor oficial　SSI' },
+  { value: 'SSI', label: 'instructor oficial freelance', jpValue: 'SSI', jpLabel: 'Instructor oficial' },
   { value: '5 puntos', label: 'en Izu y Numazu', jpValue: '伊豆', jpLabel: 'Múltiples puntos de buceo' },
   { value: '1–4 pax', label: 'grupos pequeños', jpValue: '少人数', jpLabel: 'Grupos de 1 a 4 personas' },
 ];
@@ -404,7 +404,7 @@ export const rates = [
     nameJp: '大瀬崎',
     type: 'Playa',
     meetingPoint: 'Estación de Numazu',
-    gear: '¥8.000',
+    gear: '¥5.000',
     rows: [{ label: '2 inmersiones desde playa', short: '2 desde playa', price: '¥18.000' }],
     from: '¥18.000',
     fromLabel: '2 inmersiones',
