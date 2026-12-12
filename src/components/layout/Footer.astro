@@ -27,6 +27,9 @@ const links = [...nav.map((item) => ({ href: url(item.path), label: item.label }
       </nav>
       <SocialLinks class="-ml-3 lg:-mr-3 lg:ml-0" />
     </div>
-    <div class="mt-8 text-sm text-mute">© {site.year} {site.name}</div>
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm text-mute">
+      <span>© {site.year} {site.name}</span>
+      <button class="underline underline-offset-4 hover:text-coral" type="button" data-cookie-settings>Preferencias de cookies</button>
+    </div>
   </div>
 </footer>

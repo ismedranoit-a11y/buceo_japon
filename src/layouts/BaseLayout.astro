@@ -21,6 +21,7 @@ import '../styles/global.css';
 import waveLight from '../assets/seigaiha-claro.svg';
 import waveNavy from '../assets/seigaiha-marino.svg';
 import pulpo from '../assets/pulpo.svg';
+import CookieConsent from '../components/layout/CookieConsent.astro';
 
 interface Props {
   title: string;
@@ -56,5 +57,6 @@ const vars = `--img-wave-light:url(${waveLight.src});--img-wave-navy:url(${waveN
       <slot />
     </main>
     <slot name="footer" />
+    <CookieConsent />
   </body>
 </html>

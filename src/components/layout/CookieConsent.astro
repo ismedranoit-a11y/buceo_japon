@@ -1,0 +1,90 @@
+---
+const measurementId = 'G-NF39XMN3GS';
+---
+<aside
+  class="fixed inset-x-4 bottom-4 z-[200] mx-auto max-w-3xl rounded-xl border border-mist bg-paper p-5 text-ink shadow-xl"
+  data-cookie-banner
+  data-measurement-id={measurementId}
+  aria-label="Preferencias de cookies"
+>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <p class="max-w-xl text-sm leading-relaxed">
+      Usamos Google Analytics para conocer el uso de esta web. Solo se activa si aceptas las cookies de analítica; puedes cambiar tu elección desde el pie de página.
+    </p>
+    <div class="flex shrink-0 flex-wrap gap-2">
+      <button
+        class="rounded-lg border border-navy px-4 py-2 text-sm font-semibold hover:bg-mist"
+        type="button"
+        data-cookie-consent="rejected"
+      >Rechazar</button>
+      <button
+        class="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-cream hover:bg-navy-deep"
+        type="button"
+        data-cookie-consent="accepted"
+      >Aceptar</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  type AnalyticsWindow = Window & {
+    dataLayer?: unknown[][];
+    gtag?: (...args: unknown[]) => void;
+  };
+
+  const analyticsWindow = window as AnalyticsWindow;
+  const consentKey = 'buceojapon-analytics-consent';
+  const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
+  const measurementId = banner?.dataset.measurementId;
+  const settingsButton = document.querySelector<HTMLButtonElement>('[data-cookie-settings]');
+
+  if (!banner || !measurementId) {
+    throw new Error('No se pudo inicializar el consentimiento de Google Analytics.');
+  }
+
+  const setAnalyticsDisabled = (disabled: boolean) => {
+    Object.assign(analyticsWindow, { [`ga-disable-${measurementId}`]: disabled });
+  };
+
+  const loadAnalytics = () => {
+    if (analyticsWindow.gtag) return;
+
+    const dataLayer = analyticsWindow.dataLayer ?? [];
+    analyticsWindow.dataLayer = dataLayer;
+    const gtag = (...args: unknown[]) => dataLayer.push(args);
+    analyticsWindow.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', measurementId);
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    document.head.append(script);
+  };
+
+  const savedConsent = localStorage.getItem(consentKey);
+  setAnalyticsDisabled(savedConsent !== 'accepted');
+
+  if (savedConsent === 'accepted') {
+    loadAnalytics();
+    banner.hidden = true;
+  } else if (savedConsent === 'rejected') {
+    banner.hidden = true;
+  }
+
+  banner.querySelectorAll<HTMLButtonElement>('[data-cookie-consent]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const consent = button.dataset.cookieConsent;
+      if (consent !== 'accepted' && consent !== 'rejected') return;
+
+      localStorage.setItem(consentKey, consent);
+      setAnalyticsDisabled(consent !== 'accepted');
+      if (consent === 'accepted') loadAnalytics();
+      banner.hidden = true;
+    });
+  });
+
+  settingsButton?.addEventListener('click', () => {
+    if (banner) banner.hidden = false;
+  });
+</script>
